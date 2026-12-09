@@ -72,7 +72,7 @@
     background:linear-gradient(90deg,var(--amber),var(--clay));box-shadow:0 0 10px rgba(201,128,47,.6);}
 
   /* ---------- bottom tab bar (iOS liquid glass) ---------- */
-  .tabbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:60;
+  .tabbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) * 0.5 + 8px);z-index:60;
     transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);
     display:flex;gap:2px;padding:6px;border-radius:30px;
     background:rgba(255,255,255,.42);
@@ -93,18 +93,42 @@
     max-width:1080px;margin:0 auto;}
 
   /* ---------- header ---------- */
-  .head{padding:26px 22px 24px;margin:14px 0 8px;position:relative;overflow:hidden;}
+  .head{padding:18px 20px 18px;margin:10px 0 8px;position:relative;overflow:hidden;}
   .head::before{content:"";position:absolute;top:-40%;right:-20%;width:120%;height:120%;
     background:radial-gradient(circle,rgba(255,255,255,.5),transparent 60%);pointer-events:none;}
   .kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);font-weight:800;margin-bottom:12px;position:relative;}
-  h1{font-size:clamp(30px,8.5vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:800;position:relative;}
+  h1{font-size:clamp(26px,7vw,42px);line-height:1.05;letter-spacing:-.02em;font-weight:800;position:relative;}
   h1 .zh{color:var(--amber);}
-  .sub{margin-top:14px;font-size:15px;color:var(--ink-soft);max-width:46ch;position:relative;}
+  .sub{margin-top:10px;font-size:14px;color:var(--ink-soft);max-width:52ch;position:relative;}
   .seal{position:absolute;top:20px;right:20px;width:74px;height:74px;border-radius:18px;
     background:linear-gradient(150deg,rgba(194,104,58,.9),rgba(154,74,36,.9));color:#fff;
     display:grid;place-items:center;font-family:var(--serif);font-size:26px;font-weight:700;
     box-shadow:0 8px 22px rgba(154,74,36,.4), inset 0 1px 0 rgba(255,255,255,.5);transform:rotate(-4deg);}
   .seal small{display:block;font-size:8px;letter-spacing:.22em;margin-top:4px;font-family:var(--font);}
+
+  /* ---------- daily shelf (regulars strip) ---------- */
+  .reg-l{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:20px 2px 9px;}
+  .unit{margin-left:auto;display:inline-flex;flex:none;border:1px solid var(--glass-line);border-radius:999px;overflow:hidden;
+    background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
+  .unit button{appearance:none;border:0;background:transparent;cursor:pointer;padding:4px 11px;
+    font-family:var(--font);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--ink-soft);transition:background .2s,color .2s;}
+  .unit button.on{background:var(--ink);color:#fff6ea;}
+  .reg{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:none;}
+  .reg::-webkit-scrollbar{display:none;}
+  .reg a{flex:1 1 0;min-width:86px;max-width:170px;scroll-snap-align:start;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:12px 6px 11px;border-radius:18px;text-decoration:none;color:var(--ink);
+    background:var(--glass-fill);border:1px solid var(--glass-line);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+    box-shadow:0 6px 18px rgba(70,45,20,.10), inset 0 1px 0 rgba(255,255,255,.85);
+    transition:transform .25s;}
+  .reg a:active{transform:scale(.97);}
+  .reg a::before{content:"";position:absolute;top:0;left:16%;right:16%;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,transparent,var(--acc),transparent);}
+  .reg a.jade{--acc:var(--jade);}
+  .reg a.plum{--acc:var(--plum);}
+  .reg .t{font-size:16.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;}
+  .reg .n{font-size:10.5px;font-weight:700;color:var(--ink-soft);line-height:1.25;text-align:center;}
 
   /* ---------- sections ---------- */
   section{margin-top:30px;scroll-margin-top:14px;}
@@ -132,6 +156,11 @@
   .way.steep::after{background:radial-gradient(circle,rgba(63,157,106,.7),transparent 70%);}
   .way.whisk::after{background:radial-gradient(circle,rgba(161,90,134,.7),transparent 70%);}
 
+  /* ---------- rinse field on every card ---------- */
+  .stat.wide{grid-column:1/-1;}
+  .stat.wide.r .v{color:var(--amber);}
+  .stat.wide.s .v{color:var(--jade);}
+
   /* ---------- pillars ---------- */
   .pillars{grid-template-columns:repeat(2,1fr);}
   .card{padding:18px 16px 20px;position:relative;overflow:hidden;}
@@ -142,7 +171,7 @@
 
   /* ---------- tea cards ---------- */
   .teas-grid{grid-template-columns:1fr;}
-  .tea{padding:18px 18px 20px;position:relative;overflow:hidden;
+  .tea{padding:18px 18px 20px;position:relative;overflow:hidden;scroll-margin-top:16px;
     transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s;}
   .tea:active{transform:scale(.985);}
   .tea .top{display:flex;align-items:center;gap:12px;}
@@ -161,6 +190,18 @@
   .tea .note{margin-top:9px;font-size:12px;color:var(--ink-soft);}
   .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;margin-left:6px;color:#fff;background:var(--amber);box-shadow:0 3px 9px rgba(201,128,47,.45);}
   .badge.soft{background:var(--ink);}
+
+  /* ---------- archive (the rest of the shelf) ---------- */
+  .archive{margin-top:14px;padding:0;overflow:hidden;}
+  .archive summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 18px;}
+  .archive summary::-webkit-details-marker{display:none;}
+  .archive .a-l{font-family:var(--serif);font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;}
+  .archive .a-n{font-size:11px;color:var(--ink-soft);font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .archive .a-c{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:var(--ink);}
+  .archive summary::after{content:"▾";flex:none;color:var(--ink-soft);font-size:13px;transition:transform .25s;}
+  .archive[open] > summary::after{transform:rotate(180deg);}
+  .archive[open] > summary{border-bottom:1px solid rgba(0,0,0,.08);}
+  .archive .grid{padding:14px;}
 
   /* spotlight card */
   .tea.spot{background:linear-gradient(160deg,rgba(255,232,200,.78),rgba(255,220,170,.4));
@@ -233,6 +274,7 @@
     .rituals.s6{grid-template-columns:repeat(3,1fr);}
     .rituals.s3{grid-template-columns:repeat(3,1fr);}
     .tips{grid-template-columns:1fr 1fr;}
+    .reg{justify-content:center;}
   }
   @media (min-width:980px){
     .wrap{padding:calc(8px + env(safe-area-inset-top,0px)) 24px 96px;}
@@ -263,9 +305,9 @@
   <div class="progress" id="prog"></div>
 
   <nav class="tabbar" aria-label="Sections">
-    <a href="#ways" data-tab="ways" class="active"><svg viewBox="0 0 24 24"><path d="M12 4v6"/><path d="M12 10 6 19"/><path d="M12 10 18 19"/></svg><span>Ways</span></a>
-    <a href="#steeped" data-tab="steeped"><svg viewBox="0 0 24 24"><path d="M5 19C5 11 12 5 19 5c0 8-7 14-14 14Z"/><path d="M8 16c3-3 6-6 9-9"/></svg><span>Steeped</span></a>
+    <a href="#steeped" data-tab="steeped" class="active"><svg viewBox="0 0 24 24"><path d="M5 19C5 11 12 5 19 5c0 8-7 14-14 14Z"/><path d="M8 16c3-3 6-6 9-9"/></svg><span>Steeped</span></a>
     <a href="#whisked" data-tab="whisked"><svg viewBox="0 0 24 24"><path d="M4 12a8 6 0 0 0 16 0Z"/><path d="M9 12V5"/><path d="M12 12V4"/><path d="M15 12V5"/></svg><span>Whisked</span></a>
+    <a href="#ways" data-tab="ways"><svg viewBox="0 0 24 24"><path d="M12 4v6"/><path d="M12 10 6 19"/><path d="M12 10 18 19"/></svg><span>Ways</span></a>
     <a href="#rituals" data-tab="rituals"><svg viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg><span>Rituals</span></a>
     <a href="#kit" data-tab="kit"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>Kit</span></a>
   </nav>
@@ -275,62 +317,31 @@
     <!-- HEADER -->
     <header class="head glass reveal">
       <div class="seal">功夫茶<small>GONGFU</small></div>
-      <div class="kicker">Tea · 茶艺 · Two Methods, One Table</div>
       <h1>Steep the Leaves,<br><span class="zh">Whisk the Powders</span></h1>
-      <p class="sub">Most teas are <b>steeped</b> — leaf in, water on, pour out, repeat. But matcha and hojicha <em>powders</em> don't steep at all: they're <b>whisked</b> into the bowl. Same table, two different crafts.</p>
+      <p class="sub">Leaf steeps. Powder whisks. Same table, two crafts.</p>
     </header>
 
-    <!-- 1 · TWO WAYS -->
-    <section id="ways">
-      <div class="sec reveal"><span class="no">1</span><h2>Two Ways to Make Tea</h2><span class="tag">don't mix the methods</span></div>
-      <div class="grid g2">
-        <div class="way steep glass reveal">
-          <span class="ico">🍃</span>
-          <h3>Steeped <span class="zh">冲泡</span></h3>
-          <div class="zh">gongfu leaves · 功夫</div>
-          <p>Loose or broken leaf into a small vessel, hot water on, a few seconds, pour it all out. Then re-steep the <em>same</em> leaf — six to twenty times, a little longer each round.</p>
-          <div class="teas">Green · White · Yellow · Oolong · Pu-erh · Black · Loose-leaf Hojicha</div>
-        </div>
-        <div class="way whisk glass reveal">
-          <span class="ico">🥣</span>
-          <h3>Whisked <span class="zh">点茶</span></h3>
-          <div class="zh">powders · 茶粉</div>
-          <p>Tea is ground to a powder, sifted into a bowl, hot water added, then whisked with a bamboo <em>chasen</em> until frothy. The whole powder is in your bowl — no leaf to re-steep. One prep, one bowl.</p>
-          <div class="teas">Matcha · Hojicha powder</div>
-        </div>
-      </div>
-    </section>
+    <!-- DAILY SHELF · temps as hero, tap for the full card -->
+    <div class="reg-l">口粮茶 · Daily Shelf
+      <span class="unit" role="group" aria-label="Temperature units">
+        <button type="button" data-u="C" class="on" aria-pressed="true">°C</button>
+        <button type="button" data-u="F" aria-pressed="false">°F</button>
+      </span>
+    </div>
+    <nav class="reg" aria-label="Daily teas">
+      <a href="#tea-tieguanyin" class="jade"><span class="t">95–100°</span><span class="n">Tieguanyin</span></a>
+      <a href="#tea-oolong" class="jade"><span class="t">95–100°</span><span class="n">Roasted Oolong</span></a>
+      <a href="#tea-longjing" class="jade"><span class="t">80–85°</span><span class="n">Longjing</span></a>
+      <a href="#tea-matcha" class="plum"><span class="t">70–80°</span><span class="n">Matcha</span></a>
+      <a href="#tea-hojicha" class="plum"><span class="t">80–90°</span><span class="n">Hojicha Powder</span></a>
+    </nav>
 
-    <!-- 2 · PILLARS -->
-    <section id="pillars">
-      <div class="sec jade reveal"><span class="no">2</span><h2>The Steeping Pillars</h2><span class="tag">what makes it gongfu</span></div>
-      <div class="grid pillars">
-        <div class="card glass reveal"><span class="ico">🍃</span><h3>High Dosage</h3><p>5–8 g per small gaiwan (≈110 ml). Lots of leaf, little water = depth in every cup.</p></div>
-        <div class="card glass reveal"><span class="ico">⏱️</span><h3>Short &amp; Repeated</h3><p>Seconds, not minutes. Re-steep the same leaves 6–20 times, lengthening each steep.</p></div>
-        <div class="card glass reveal"><span class="ico">🫖</span><h3>Wake the Leaves</h3><p>A quick rinse (洗茶) opens the leaf and warms the vessel — essential for pu-erh &amp; aged teas.</p></div>
-        <div class="card glass reveal"><span class="ico">⚖️</span><h3>Pour Evenly</h3><p>Always through a fair cup (公道杯) so each sip has the same strength, cup to cup.</p></div>
-      </div>
-    </section>
-
-    <!-- 3 · STEEPED -->
+    <!-- 1 · STEEPED -->
     <section id="steeped">
-      <div class="sec jade reveal"><span class="no">3</span><h2>Steeped · the Gongfu Leaves</h2><span class="tag">110 ml gaiwan</span></div>
+      <div class="sec jade reveal"><span class="no">1</span><h2>Steeped · the Gongfu Leaves</h2><span class="tag">110 ml gaiwan</span></div>
 
-      <div class="spotlight glass reveal">
-        <div class="kicker">★ Spotlight · Tieguanyin 铁观音</div>
-        <h3>The classic light oolong <span class="zh">iron goddess</span></h3>
-        <p>Deeply rolled, floral and honeyed, with that signature 观音韵 aftertaste. The poster child for gongfu: short, hot, repeated steeps that keep opening new layers for well over a dozen cups.</p>
-        <div class="stats">
-          <span><b>95–100°C</b><small>water</small></span>
-          <span><b>7–8 g</b><small>per gaiwan</small></span>
-          <span><b>5–10 s</b><small>first steep</small></span>
-          <span><b>8–12+</b><small>cups</small></span>
-          <span><b>rinse</b><small>to open the curl</small></span>
-        </div>
-      </div>
-
-      <div class="grid teas-grid" style="margin-top:14px">
-        <div class="tea spot glass reveal">
+      <div class="grid teas-grid">
+        <div class="tea spot glass reveal" id="tea-tieguanyin">
           <div class="top"><span class="chip" style="background:#7fae5a"></span><div><div class="name">Tieguanyin <span class="badge">Spotlight</span></div><div class="zh">铁观音 · light oolong</div></div></div>
           <div class="temp"><span class="dot" style="background:#8fbf5f"></span>95–100°C<small>needs heat</small></div>
           <div class="statgrid">
@@ -339,10 +350,43 @@
             <div class="stat"><div class="k">Then</div><div class="v">+3–5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">8–12</div></div>
           </div>
-          <div class="vessel">Vessel · <b>Yixing clay / gaiwan</b></div>
+                      <div class="stat wide r"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
+<div class="vessel">Vessel · <b>Yixing clay / gaiwan</b></div>
           <div class="note">Floral, iron-roasted. Rinse once to open the curl, then re-steep as long as it tastes.</div>
         </div>
 
+        <div class="tea glass reveal" id="tea-longjing">
+          <div class="top"><span class="chip" style="background:#6ea24e"></span><div><div class="name">Longjing</div><div class="zh">龙井 · pan-fired green</div></div></div>
+          <div class="temp"><span class="dot" style="background:#82b45e"></span>80–85°C<small>keep it cool</small></div>
+          <div class="statgrid">
+            <div class="stat"><div class="k">Dose</div><div class="v">5 g</div></div>
+            <div class="stat"><div class="k">1st steep</div><div class="v">10–15 s</div></div>
+            <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
+            <div class="stat"><div class="k">Cups</div><div class="v">4–6</div></div>
+          </div>
+                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
+<div class="vessel">Vessel · <b>Gaiwan or glass</b></div>
+          <div class="note">Pan-fired, chestnut-sweet — the classic Hangzhou leaf. Cooler water keeps it from scorching.</div>
+        </div>
+
+        <div class="tea glass reveal" id="tea-oolong">
+          <div class="top"><span class="chip" style="background:#b06a34"></span><div><div class="name">Dark Oolong</div><div class="zh">浓香 / 炭焙 · Dan Cong</div></div></div>
+          <div class="temp"><span class="dot" style="background:#c9772f"></span>95–100°C<small>bold &amp; roasty</small></div>
+          <div class="statgrid">
+            <div class="stat"><div class="k">Dose</div><div class="v">7–8 g</div></div>
+            <div class="stat"><div class="k">1st steep</div><div class="v">5–10 s</div></div>
+            <div class="stat"><div class="k">Then</div><div class="v">+3–5 s</div></div>
+            <div class="stat"><div class="k">Cups</div><div class="v">10–15</div></div>
+          </div>
+                      <div class="stat wide r"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
+<div class="vessel">Vessel · <b>Yixing clay teapot</b></div>
+          <div class="note">Charcoal-roasted, full-bodied, long re-steepable life.</div>
+        </div>
+      </div>
+
+      <details class="archive glass">
+        <summary><span class="a-l">The Rest of the Shelf</span><span class="a-n">green · white · yellow · pu-erh · black · hojicha leaf</span><span class="a-c">7</span></summary>
+        <div class="grid teas-grid">
         <div class="tea glass reveal">
           <div class="top"><span class="chip" style="background:#8fbf5f"></span><div><div class="name">Green</div><div class="zh">绿茶 · unroasted</div></div></div>
           <div class="temp"><span class="dot" style="background:#9fd06b"></span>75–85°C<small>keep it gentle</small></div>
@@ -352,7 +396,8 @@
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">4–6</div></div>
           </div>
-          <div class="vessel">Vessel · <b>Gaiwan, lid off</b></div>
+                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
+<div class="vessel">Vessel · <b>Gaiwan, lid off</b></div>
           <div class="note">Delicate — cooler water avoids scorching and bitterness.</div>
         </div>
 
@@ -365,7 +410,8 @@
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">6–10</div></div>
           </div>
-          <div class="vessel">Vessel · <b>Gaiwan or glass</b></div>
+                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
+<div class="vessel">Vessel · <b>Gaiwan or glass</b></div>
           <div class="note">Silvery needle is delicate; aged shou mei wants the heat.</div>
         </div>
 
@@ -378,21 +424,9 @@
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">4–6</div></div>
           </div>
-          <div class="vessel">Vessel · <b>Gaiwan</b></div>
+                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
+<div class="vessel">Vessel · <b>Gaiwan</b></div>
           <div class="note">Rarest of the families — like green, but smoother.</div>
-        </div>
-
-        <div class="tea glass reveal">
-          <div class="top"><span class="chip" style="background:#b06a34"></span><div><div class="name">Dark Oolong</div><div class="zh">浓香 / 炭焙 · Dan Cong</div></div></div>
-          <div class="temp"><span class="dot" style="background:#c9772f"></span>95–100°C<small>bold &amp; roasty</small></div>
-          <div class="statgrid">
-            <div class="stat"><div class="k">Dose</div><div class="v">7–8 g</div></div>
-            <div class="stat"><div class="k">1st steep</div><div class="v">5–10 s</div></div>
-            <div class="stat"><div class="k">Then</div><div class="v">+3–5 s</div></div>
-            <div class="stat"><div class="k">Cups</div><div class="v">10–15</div></div>
-          </div>
-          <div class="vessel">Vessel · <b>Yixing clay teapot</b></div>
-          <div class="note">Charcoal-roasted, full-bodied, long re-steepable life.</div>
         </div>
 
         <div class="tea glass reveal">
@@ -404,7 +438,8 @@
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">10–20</div></div>
           </div>
-          <div class="vessel">Vessel · <b>Yixing, rinse 1–2×</b></div>
+                      <div class="stat wide r"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
+<div class="vessel">Vessel · <b>Yixing, rinse 1–2×</b></div>
           <div class="note">Fermented, mellow, almost chocolatey. Rinse away the dust.</div>
         </div>
 
@@ -417,7 +452,8 @@
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">10–20</div></div>
           </div>
-          <div class="vessel">Vessel · <b>Yixing, rinse once</b></div>
+                      <div class="stat wide r"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
+<div class="vessel">Vessel · <b>Yixing, rinse once</b></div>
           <div class="note">Young = green &amp; sharp; aged = mellow &amp; complex.</div>
         </div>
 
@@ -430,7 +466,8 @@
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">5–8</div></div>
           </div>
-          <div class="vessel">Vessel · <b>Gaiwan or small pot</b></div>
+                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
+<div class="vessel">Vessel · <b>Gaiwan or small pot</b></div>
           <div class="note">Fully oxidised — the most forgiving of the steeped teas.</div>
         </div>
 
@@ -443,17 +480,19 @@
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">5–8</div></div>
           </div>
-          <div class="vessel">Vessel · <b>Gaiwan</b></div>
+                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
+<div class="vessel">Vessel · <b>Gaiwan</b></div>
           <div class="note">This is the <em>leaf</em> form — it steeps. The powder is whisked below.</div>
         </div>
-      </div>
+        </div>
+      </details>
     </section>
 
-    <!-- 4 · WHISKED -->
+    <!-- 2 · WHISKED -->
     <section id="whisked">
-      <div class="sec plum reveal"><span class="no">4</span><h2>Whisked · the Powders</h2><span class="tag">sift → pour → whisk</span></div>
+      <div class="sec plum reveal"><span class="no">2</span><h2>Whisked · the Powders</h2><span class="tag">sift → pour → whisk</span></div>
       <div class="grid g2">
-        <div class="tea whisk glass reveal">
+        <div class="tea whisk glass reveal" id="tea-matcha">
           <div class="top"><span class="chip" style="background:#5fae6a"></span><div><div class="name">Matcha</div><div class="zh">抹茶 · stone-ground green</div></div></div>
           <div class="temp"><span class="dot" style="background:#6fc07a"></span>70–80°C<small>hotter = bitter</small></div>
           <div class="statgrid">
@@ -462,10 +501,11 @@
             <div class="stat"><div class="k">Whisk</div><div class="v">15–20 s</div></div>
             <div class="stat"><div class="k">Tools</div><div class="v">chawan+chasen</div></div>
           </div>
-          <div class="vessel">Sift first, always</div>
+                      <div class="stat wide "><div class="k">Rinse</div><div class="v">n/a · powder</div></div>
+<div class="vessel">Sift first, always</div>
           <div class="note"><b>Usucha</b> = light &amp; frothy. <b>Koicha</b> = 3–4 g, less water, a thick paste, no foam.</div>
         </div>
-        <div class="tea whisk glass reveal">
+        <div class="tea whisk glass reveal" id="tea-hojicha">
           <div class="top"><span class="chip" style="background:#a9713d"></span><div><div class="name">Hojicha Powder</div><div class="zh">焙茶粉 · roasted</div></div></div>
           <div class="temp"><span class="dot" style="background:#c08a4e"></span>80–90°C<small>forgiving heat</small></div>
           <div class="statgrid">
@@ -474,11 +514,45 @@
             <div class="stat"><div class="k">Whisk</div><div class="v">10–15 s</div></div>
             <div class="stat"><div class="k">Tools</div><div class="v">chawan+chasen</div></div>
           </div>
-          <div class="vessel">The easy whisked tea</div>
+                      <div class="stat wide "><div class="k">Rinse</div><div class="v">n/a · powder</div></div>
+<div class="vessel">The easy whisked tea</div>
           <div class="note">Roasted = nutty, low caffeine, little bitterness. Tolerates hotter water than matcha.</div>
         </div>
       </div>
       <div class="whisknote glass reveal"><span class="e">🥣</span><span><b>Whisked means the whole powder is in your bowl</b> — there's no leaf left to re-steep, and no "cups" the way steeped tea has. One preparation, one bowl, sipped in a few pulls.</span></div>
+    </section>
+
+    <!-- 3 · TWO WAYS -->
+    <section id="ways">
+      <div class="sec reveal"><span class="no">3</span><h2>Two Ways to Make Tea</h2><span class="tag">don't mix the methods</span></div>
+      <details class="archive glass" id="ways-fold">
+        <summary><span class="a-l">The two crafts</span><span class="a-n">steeped leaf · whisked powder</span><span class="a-c">2</span></summary>
+        <div class="grid g2">
+          <div class="way steep glass reveal">
+            <span class="ico">🍃</span>
+            <h3>Steeped <span class="zh">冲泡</span></h3>
+            <div class="zh">gongfu leaves · 功夫</div>
+            <div class="teas">Green · White · Yellow · Oolong · Pu-erh · Black · Loose-leaf Hojicha</div>
+          </div>
+          <div class="way whisk glass reveal">
+            <span class="ico">🥣</span>
+            <h3>Whisked <span class="zh">点茶</span></h3>
+            <div class="zh">powders · 茶粉</div>
+            <div class="teas">Matcha · Hojicha powder</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4 · PILLARS -->
+    <section id="pillars">
+      <div class="sec jade reveal"><span class="no">4</span><h2>The Steeping Pillars</h2><span class="tag">what makes it gongfu</span></div>
+      <div class="grid pillars">
+        <div class="card glass reveal"><span class="ico">🍃</span><h3>High Dosage</h3><p>5–8 g per small gaiwan (≈110 ml). Lots of leaf, little water = depth in every cup.</p></div>
+        <div class="card glass reveal"><span class="ico">⏱️</span><h3>Short &amp; Repeated</h3><p>Seconds, not minutes. Re-steep the same leaves 6–20 times, lengthening each steep.</p></div>
+        <div class="card glass reveal"><span class="ico">🫖</span><h3>Wake the Leaves</h3><p>A quick rinse (洗茶) opens the leaf and warms the vessel — essential for pu-erh &amp; aged teas.</p></div>
+        <div class="card glass reveal"><span class="ico">⚖️</span><h3>Pour Evenly</h3><p>Always through a fair cup (公道杯) so each sip has the same strength, cup to cup.</p></div>
+      </div>
     </section>
 
     <!-- 5 · STEEPING RITUAL -->
@@ -572,7 +646,57 @@
     const el = document.getElementById(t.getAttribute('data-tab'));
     if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
     setActive(t.getAttribute('data-tab'));
+    if (t.getAttribute('data-tab') === 'ways') { const f = document.getElementById('ways-fold'); if (f && !f.open) f.open = true; }
   }));
+
+  // temperature units — one tap flips every degree on the shelf, remembered across reloads
+  const toF = (c) => Math.round(c * 9 / 5 + 32);
+  const unitBtns = Array.prototype.slice.call(document.querySelectorAll('.unit button'));
+  let unit = localStorage.getItem('gf-unit') === 'F' ? 'F' : 'C';
+  const TEMP_RE = /(\d{2,3})(?:[–-](\d{2,3}))?°C?/g;
+  const wrapTemps = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement && n.parentElement.closest('script,style,noscript') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    const nodes = [];
+    while (walker.nextNode()) { const n = walker.currentNode; if (n.nodeValue.includes('°')) nodes.push(n); }
+    nodes.forEach((node) => {
+      const text = node.nodeValue;
+      TEMP_RE.lastIndex = 0;
+      let m, last = 0, frag = null;
+      while ((m = TEMP_RE.exec(text))) {
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const span = document.createElement('span');
+        span.className = 'u';
+        span.dataset.c = m[2] ? m[1] + '-' + m[2] : m[1];
+        span.dataset.kind = node.parentElement.closest('.reg') ? 'chip' : 'full';
+        frag.appendChild(span);
+        last = m.index + m[0].length;
+      }
+      if (frag) {
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+  };
+  const renderUnits = () => {
+    document.querySelectorAll('.u').forEach((el) => {
+      const parts = el.dataset.c.split('-');
+      const fmt = (c) => (unit === 'F' ? toF(c) : c);
+      const nums = parts.length > 1 ? fmt(+parts[0]) + '–' + fmt(+parts[1]) : String(fmt(+parts[0]));
+      el.textContent = nums + (el.dataset.kind === 'chip' ? '°' : (unit === 'F' ? '°F' : '°C'));
+    });
+  };
+  const setUnit = (u) => {
+    unit = u;
+    try { localStorage.setItem('gf-unit', u); } catch (e) {}
+    unitBtns.forEach((b) => { const on = b.dataset.u === u; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    renderUnits();
+  };
+  unitBtns.forEach((b) => b.addEventListener('click', () => setUnit(b.dataset.u)));
+  wrapTemps(document.body);
+  setUnit(unit);
 </script>
 </body>
 </html>
