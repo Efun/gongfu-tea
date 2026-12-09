@@ -156,10 +156,6 @@
   .way.steep::after{background:radial-gradient(circle,rgba(63,157,106,.7),transparent 70%);}
   .way.whisk::after{background:radial-gradient(circle,rgba(161,90,134,.7),transparent 70%);}
 
-  /* ---------- rinse field on every card ---------- */
-  .stat.wide{grid-column:1/-1;}
-  .stat.wide.r .v{color:var(--amber);}
-  .stat.wide.s .v{color:var(--jade);}
 
   /* ---------- pillars ---------- */
   .pillars{grid-template-columns:repeat(2,1fr);}
@@ -345,13 +341,14 @@
           <div class="top"><span class="chip" style="background:#7fae5a"></span><div><div class="name">Tieguanyin <span class="badge">Spotlight</span></div><div class="zh">铁观音 · light oolong</div></div></div>
           <div class="temp"><span class="dot" style="background:#8fbf5f"></span>95–100°C<small>needs heat</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">7–8 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">5–10 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+3–5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">8–12</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
           </div>
-                      <div class="stat wide r"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
-<div class="vessel">Vessel · <b>Yixing clay / gaiwan</b></div>
+          <div class="vessel">Vessel · <b>Yixing clay / gaiwan</b></div>
           <div class="note">Floral, iron-roasted. Rinse once to open the curl, then re-steep as long as it tastes.</div>
         </div>
 
@@ -359,13 +356,14 @@
           <div class="top"><span class="chip" style="background:#6ea24e"></span><div><div class="name">Longjing</div><div class="zh">龙井 · pan-fired green</div></div></div>
           <div class="temp"><span class="dot" style="background:#82b45e"></span>80–85°C<small>keep it cool</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">5 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">10–15 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">4–6</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">No</div></div>
           </div>
-                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
-<div class="vessel">Vessel · <b>Gaiwan or glass</b></div>
+          <div class="vessel">Vessel · <b>Gaiwan or glass</b></div>
           <div class="note">Pan-fired, chestnut-sweet — the classic Hangzhou leaf. Cooler water keeps it from scorching.</div>
         </div>
 
@@ -373,13 +371,14 @@
           <div class="top"><span class="chip" style="background:#b06a34"></span><div><div class="name">Dark Oolong</div><div class="zh">浓香 / 炭焙 · Dan Cong</div></div></div>
           <div class="temp"><span class="dot" style="background:#c9772f"></span>95–100°C<small>bold &amp; roasty</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">7–8 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">5–10 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+3–5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">10–15</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
           </div>
-                      <div class="stat wide r"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
-<div class="vessel">Vessel · <b>Yixing clay teapot</b></div>
+          <div class="vessel">Vessel · <b>Yixing clay teapot</b></div>
           <div class="note">Charcoal-roasted, full-bodied, long re-steepable life.</div>
         </div>
       </div>
@@ -391,13 +390,14 @@
           <div class="top"><span class="chip" style="background:#8fbf5f"></span><div><div class="name">Green</div><div class="zh">绿茶 · unroasted</div></div></div>
           <div class="temp"><span class="dot" style="background:#9fd06b"></span>75–85°C<small>keep it gentle</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">5–6 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">10–15 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">4–6</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">No</div></div>
           </div>
-                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
-<div class="vessel">Vessel · <b>Gaiwan, lid off</b></div>
+          <div class="vessel">Vessel · <b>Gaiwan, lid off</b></div>
           <div class="note">Delicate — cooler water avoids scorching and bitterness.</div>
         </div>
 
@@ -405,13 +405,14 @@
           <div class="top"><span class="chip" style="background:#d9c48a"></span><div><div class="name">White</div><div class="zh">白茶 · silver → aged</div></div></div>
           <div class="temp"><span class="dot" style="background:#e0c98a"></span>85–95°C<small>hotter if aged</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">4–6 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">15–20 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">6–10</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">No</div></div>
           </div>
-                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
-<div class="vessel">Vessel · <b>Gaiwan or glass</b></div>
+          <div class="vessel">Vessel · <b>Gaiwan or glass</b></div>
           <div class="note">Silvery needle is delicate; aged shou mei wants the heat.</div>
         </div>
 
@@ -419,13 +420,14 @@
           <div class="top"><span class="chip" style="background:#e0b541"></span><div><div class="name">Yellow</div><div class="zh">黄茶 · mellow</div></div></div>
           <div class="temp"><span class="dot" style="background:#e6c357"></span>80–85°C<small>soft &amp; honeyed</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">5 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">15–20 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">4–6</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">No</div></div>
           </div>
-                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
-<div class="vessel">Vessel · <b>Gaiwan</b></div>
+          <div class="vessel">Vessel · <b>Gaiwan</b></div>
           <div class="note">Rarest of the families — like green, but smoother.</div>
         </div>
 
@@ -433,13 +435,14 @@
           <div class="top"><span class="chip" style="background:#6f4326"></span><div><div class="name">Ripe Pu-erh</div><div class="zh">熟普 · earthy, smooth</div></div></div>
           <div class="temp"><span class="dot" style="background:#8a4f2a"></span>100°C<small>full boil</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">7 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">5 s (rinse)</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">10–20</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
           </div>
-                      <div class="stat wide r"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
-<div class="vessel">Vessel · <b>Yixing, rinse 1–2×</b></div>
+          <div class="vessel">Vessel · <b>Yixing, rinse 1–2×</b></div>
           <div class="note">Fermented, mellow, almost chocolatey. Rinse away the dust.</div>
         </div>
 
@@ -447,13 +450,14 @@
           <div class="top"><span class="chip" style="background:#9c6b3b"></span><div><div class="name">Raw Pu-erh</div><div class="zh">生普 · aged, sharp</div></div></div>
           <div class="temp"><span class="dot" style="background:#b9752c"></span>100°C<small>full boil</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">7 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">5–10 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">10–20</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
           </div>
-                      <div class="stat wide r"><div class="k">Rinse</div><div class="v">Yes · 5–10 s</div></div>
-<div class="vessel">Vessel · <b>Yixing, rinse once</b></div>
+          <div class="vessel">Vessel · <b>Yixing, rinse once</b></div>
           <div class="note">Young = green &amp; sharp; aged = mellow &amp; complex.</div>
         </div>
 
@@ -461,13 +465,14 @@
           <div class="top"><span class="chip" style="background:#a23a2e"></span><div><div class="name">Black / Red</div><div class="zh">红茶 · Yunnan, Keemun</div></div></div>
           <div class="temp"><span class="dot" style="background:#b9503f"></span>90–95°C<small>sweet &amp; malty</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">5–6 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">15–20 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">5–8</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">No</div></div>
           </div>
-                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
-<div class="vessel">Vessel · <b>Gaiwan or small pot</b></div>
+          <div class="vessel">Vessel · <b>Gaiwan or small pot</b></div>
           <div class="note">Fully oxidised — the most forgiving of the steeped teas.</div>
         </div>
 
@@ -475,13 +480,14 @@
           <div class="top"><span class="chip" style="background:#8a5a34"></span><div><div class="name">Loose-leaf Hojicha <span class="badge soft">leaf</span></div><div class="zh">焙茶 · roasted green</div></div></div>
           <div class="temp"><span class="dot" style="background:#a9713d"></span>85–90°C<small>roasty, low bitter</small></div>
           <div class="statgrid">
+            <div class="stat"><div class="k">Water</div><div class="v">110 ml</div></div>
             <div class="stat"><div class="k">Dose</div><div class="v">5 g</div></div>
             <div class="stat"><div class="k">1st steep</div><div class="v">15 s</div></div>
             <div class="stat"><div class="k">Then</div><div class="v">+5 s</div></div>
             <div class="stat"><div class="k">Cups</div><div class="v">5–8</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">No</div></div>
           </div>
-                      <div class="stat wide s"><div class="k">Rinse</div><div class="v">No</div></div>
-<div class="vessel">Vessel · <b>Gaiwan</b></div>
+          <div class="vessel">Vessel · <b>Gaiwan</b></div>
           <div class="note">This is the <em>leaf</em> form — it steeps. The powder is whisked below.</div>
         </div>
         </div>
@@ -500,8 +506,10 @@
             <div class="stat"><div class="k">Dose</div><div class="v">1.5–2 g</div></div>
             <div class="stat"><div class="k">Whisk</div><div class="v">15–20 s</div></div>
             <div class="stat"><div class="k">Tools</div><div class="v">chawan+chasen</div></div>
+            <div class="stat"><div class="k">Steeps</div><div class="v">one bowl</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">n/a · powder</div></div>
           </div>
-                      <div class="stat wide "><div class="k">Rinse</div><div class="v">n/a · powder</div></div>
+                      <div class="stat"><div class="k">Steeps</div><div class="v">one bowl</div></div>
 <div class="vessel">Sift first, always</div>
           <div class="note"><b>Usucha</b> = light &amp; frothy. <b>Koicha</b> = 3–4 g, less water, a thick paste, no foam.</div>
         </div>
@@ -513,8 +521,10 @@
             <div class="stat"><div class="k">Dose</div><div class="v">2–3 g</div></div>
             <div class="stat"><div class="k">Whisk</div><div class="v">10–15 s</div></div>
             <div class="stat"><div class="k">Tools</div><div class="v">chawan+chasen</div></div>
+            <div class="stat"><div class="k">Steeps</div><div class="v">one bowl</div></div>
+            <div class="stat"><div class="k">Rinse</div><div class="v">n/a · powder</div></div>
           </div>
-                      <div class="stat wide "><div class="k">Rinse</div><div class="v">n/a · powder</div></div>
+                      <div class="stat"><div class="k">Steeps</div><div class="v">one bowl</div></div>
 <div class="vessel">The easy whisked tea</div>
           <div class="note">Roasted = nutty, low caffeine, little bitterness. Tolerates hotter water than matcha.</div>
         </div>
